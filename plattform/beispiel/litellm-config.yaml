@@ -1,0 +1,19 @@
+# Beispiel: Modell-Gateway LiteLLM mit Maskierung und Ausnahmeliste (Unkenntlich, plattform/).
+# litellm_ausnahmeliste.py liegt neben dieser Datei (im Container z. B. unter /config).
+model_list:
+  - model_name: basismodell
+    litellm_params:
+      model: openai/basismodell
+      api_base: os.environ/MODELL_API_BASE
+      api_key: os.environ/MODELL_API_KEY
+
+guardrails:
+  - guardrail_name: maskierung
+    litellm_params:
+      guardrail: litellm_ausnahmeliste.PresidioMitAusnahmeliste
+      mode: pre_call
+      default_on: true
+      presidio_language: de
+      presidio_analyzer_api_base: os.environ/PRESIDIO_ANALYZER_API_BASE
+      presidio_anonymizer_api_base: os.environ/PRESIDIO_ANONYMIZER_API_BASE
+      ausnahmeliste_datei: /config/ausnahmeliste.txt

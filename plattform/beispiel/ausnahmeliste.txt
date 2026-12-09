@@ -1,0 +1,1 @@
+# Ausnahmeliste der Maskierung: ein Begriff je Zeile. Diese Begriffe bleiben stehen.

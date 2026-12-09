@@ -1,0 +1,16 @@
+model_list:
+  - model_name: echo
+    litellm_params:
+      model: openai/echo
+      api_base: http://echo:9000/v1
+      api_key: test
+guardrails:
+  - guardrail_name: maskierung
+    litellm_params:
+      guardrail: litellm_ausnahmeliste.PresidioMitAusnahmeliste
+      mode: pre_call
+      default_on: true
+      presidio_language: en
+      presidio_analyzer_api_base: http://analyzer:3000
+      presidio_anonymizer_api_base: http://anonymizer:3000
+      ausnahmeliste_datei: /config/ausnahmeliste.txt

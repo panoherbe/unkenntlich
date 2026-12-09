@@ -194,6 +194,15 @@ Kurz: Ein laufender, gemessener Anfang. Der Fahrplan unten macht Unkenntlich all
 
 Alle Fassungen mit ihren Änderungen: [Releases](https://github.com/panoherbe/unkenntlich/releases).
 
+## Für KI-Plattformen (neu in 0.3.0)
+
+Kurz: Wer eine KI-Plattform aus offenen Bausteinen betreibt (Modell-Gateway LiteLLM, Oberfläche Open WebUI), bekommt
+zwei Erweiterungen, die nur eingerichtet werden: eine **Ausnahmeliste für die Maskierung** (Begriffe wie Namen der
+eigenen Verwaltung oder Ortsnamen bleiben stehen, alles andere wird vor dem Modell maskiert) und **Video als Kontext**
+(ein bildfähiges Modell sieht Einzelbilder aus dem Video mit Zeitangabe). Beschreibung und Einrichtung:
+[`plattform/README.md`](plattform/README.md); gemessen am 09.12.2026 mit LiteLLM v1.112.1 und Open WebUI v0.13.5:
+[`messung/PLATTFORM.md`](messung/PLATTFORM.md) (Testdaten erfunden, **simuliert**).
+
 ## Fahrplan 2027
 
 Kurz: Sechs Schritte von Juni bis November 2027, jeder mit einem Ergebnis, das man nachmessen kann. Geplant, noch
