@@ -1,7 +1,7 @@
 """
 title: Video als Kontext
 author: Panagiotis Herbe (Unkenntlich)
-version: 0.3.0
+version: 0.3.1
 license: AGPL-3.0-or-later
 description: Gibt einem bildfähigen Modell zu jedem Video im Chat Einzelbilder mit Zeitangabe mit; die Tonspur
   verschriftet Open WebUI wie bisher. Erweiterung (Filter) für Open WebUI, Teil von Unkenntlich.
@@ -113,7 +113,11 @@ class Filter:
         teile: list[dict] = []
         with tempfile.TemporaryDirectory() as ordner:
             for nr, (pfad, name) in enumerate(videos, start=1):
-                dauer = dauer_messen(pfad)
+                try:
+                    dauer = dauer_messen(pfad)
+                except (subprocess.SubprocessError, ValueError, KeyError):
+                    teile.append({"type": "text", "text": f"Video {nr} „{name}“ ließ sich nicht lesen."})
+                    continue
                 punkte = zeitpunkte(dauer, self.valves.bilder_je_video)
                 teile.append({"type": "text", "text": f"Video {nr} „{name}“ ({zeit_text(dauer)} min): "
                                                       f"{len(punkte)} Einzelbilder mit Zeitangabe."})

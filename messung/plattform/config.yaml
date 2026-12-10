@@ -4,6 +4,11 @@ model_list:
       model: openai/echo
       api_base: http://echo:9000/v1
       api_key: test
+  - model_name: bild
+    litellm_params:
+      model: openai/bild
+      api_base: http://echo:9000/v1
+      api_key: test
 guardrails:
   - guardrail_name: maskierung
     litellm_params:

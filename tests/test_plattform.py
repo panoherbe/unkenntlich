@@ -57,3 +57,16 @@ def test_nachricht_ergaenzen():
     aus = vk.nachricht_ergaenzen(nachrichten, [teil])
     assert aus[0]["content"] == "alt"
     assert aus[2]["content"] == [{"type": "text", "text": "Was zeigt das Video?"}, teil]
+
+
+def test_liste_lesen_maskiertes_rautenzeichen():
+    assert al.liste_lesen("Raum \\#3  # Kommentar\n") == ["Raum #3"]
+
+
+
+def test_bildauftrag_angleichen():
+    daten = {"prompt": "Plakat für Mary Jones", "messages": [{"role": "user", "content": "Plakat für Mary Jones"}]}
+    al.bildauftrag_angleichen(daten, ["Plakat für Mary Jones"], ["Plakat für <PERSON>"])
+    assert daten["messages"][0]["content"] == "Plakat für <PERSON>"
+    chat = {"messages": [{"role": "user", "content": "x"}]}
+    assert al.bildauftrag_angleichen(chat, ["x"], ["y"]) == {"messages": [{"role": "user", "content": "x"}]}

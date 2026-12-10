@@ -1,0 +1,55 @@
+{
+ "datum": "2026-12-09",
+ "gateway": "ghcr.io/berriai/litellm:v1.112.1",
+ "presidio": "2.2.362",
+ "sprache": "en",
+ "anfrage": "Please forward this to John Smith and Mary Jones, phone 212-555-0199.",
+ "laeufe": [
+  {
+   "ausnahmeliste": [
+    "John Smith"
+   ],
+   "beim_modell": "Please forward this to John Smith and <PERSON>, phone <UK_NHS>."
+  },
+  {
+   "ausnahmeliste": [],
+   "neustart": false,
+   "beim_modell": "Please forward this to <PERSON> and <PERSON>, phone <UK_NHS>."
+  },
+  {
+   "ausnahmeliste": [
+    "John Smith"
+   ],
+   "neustart": false,
+   "beim_modell": "Please forward this to John Smith and <PERSON>, phone <UK_NHS>."
+  }
+ ],
+ "bildauftraege": {
+  "datum": "2026-12-10",
+  "ausnahmeliste": [
+   "John Smith"
+  ],
+  "laeufe": [
+   {
+    "weg": "/v1/images/generations, LiteLLM allein",
+    "beim_modell": "Poster for Mary Jones, phone 212-555-0199",
+    "maskiert": false
+   },
+   {
+    "weg": "/v1/images/generations mit Unkenntlich 0.3.1",
+    "beim_modell": "Poster for <PERSON> and John Smith, phone <UK_NHS>",
+    "maskiert": true
+   },
+   {
+    "weg": "/v1/images/edits mit Unkenntlich 0.3.1",
+    "beim_modell": "Add a sign saying <PERSON> and John Smith, phone <UK_NHS>",
+    "maskiert": true
+   },
+   {
+    "weg": "/v1/chat/completions mit Unkenntlich 0.3.1",
+    "beim_modell": "Please forward this to John Smith and <PERSON>, phone <UK_NHS>.",
+    "maskiert": true
+   }
+  ]
+ }
+}
